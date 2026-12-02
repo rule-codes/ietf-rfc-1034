@@ -29,11 +29,11 @@ public import IETF_RFC
 ///
 /// ```swift
 /// // Domain names are defined in RFC 1035
-/// let domain = try RFC_1034.Name("www.example.com")
+/// let domain = try IETF_RFC_1034.Name("www.example.com")
 ///
 /// // Query types
-/// let queryType = RFC_1034.Query.Type.a
-/// let queryClass = RFC_1034.Query.Class.internet
+/// let queryType = IETF_RFC_1034.Query.Type.a
+/// let queryClass = IETF_RFC_1034.Query.Class.internet
 /// ```
 ///
 /// ## See Also
