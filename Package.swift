@@ -23,7 +23,7 @@ let package = Package(
             name: "IETF RFC 1034",
             dependencies: [
                 .product(name: "IETF RFC", package: "ietf-rfc"),
-                .product(name: "RFC 1035", package: "ietf-rfc-1035"),
+                .product(name: "IETF RFC 1035", package: "ietf-rfc-1035"),
             ]
         ),
         .testTarget(
