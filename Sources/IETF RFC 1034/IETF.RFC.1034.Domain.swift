@@ -20,10 +20,10 @@ extension IETF.RFC.`1034` {
     /// ## Example
     ///
     /// ```swift
-    /// let name = try IETF_RFC_1034.Name("www.example.com")
+    /// let name = try IETF.RFC.`1034`.Domain("www.example.com")
     /// print(name.tld) // "com"
     /// ```
-    public typealias Name = IETF.RFC.`1035`.Domain
+    public typealias Domain = IETF.RFC.`1035`.Domain
 
     /// Label type
     ///

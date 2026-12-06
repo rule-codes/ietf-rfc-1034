@@ -12,10 +12,10 @@ extension `IETF.RFC.1034 Tests` {
 
 extension `IETF.RFC.1034 Tests`.`RFC 1034 DNS Concepts Tests` {
     @Suite
-    struct `Name Tests` {
+    struct `Domain Tests` {
         @Test
-        func `Name is alias for IETF.RFC.1035.Domain`() throws {
-            let name = try IETF.RFC.`1034`.Name("www.example.com")
+        func `Domain is alias for IETF.RFC.1035.Domain`() throws {
+            let name = try IETF.RFC.`1034`.Domain("www.example.com")
             #expect(name.rawValue == "www.example.com")
             #expect(name.tld?.rawValue == "com")
         }
@@ -86,8 +86,8 @@ extension `IETF.RFC.1034 Tests`.`RFC 1034 DNS Concepts Tests` {
         @Test
         func `SOA can be created`() throws {
             let soa = IETF.RFC.`1034`.Zone.SOA(
-                primaryNameServer: try IETF.RFC.`1034`.Name("ns1.example.com"),
-                responsibleMailbox: try IETF.RFC.`1034`.Name("admin.example.com"),
+                primaryNameServer: try IETF.RFC.`1034`.Domain("ns1.example.com"),
+                responsibleMailbox: try IETF.RFC.`1034`.Domain("admin.example.com"),
                 serial: 2_024_010_101,
                 refresh: 3600,
                 retry: 600,

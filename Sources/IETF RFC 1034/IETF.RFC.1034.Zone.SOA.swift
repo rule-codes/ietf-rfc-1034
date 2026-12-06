@@ -7,10 +7,10 @@ extension IETF.RFC.`1034`.Zone {
     /// The SOA record contains administrative information about the zone.
     public struct SOA: Sendable, Hashable {
         /// Primary name server for this zone
-        public let primaryNameServer: IETF.RFC.`1034`.Name
+        public let primaryNameServer: IETF.RFC.`1034`.Domain
 
         /// Email address of the zone administrator (@ replaced with .)
-        public let responsibleMailbox: IETF.RFC.`1034`.Name
+        public let responsibleMailbox: IETF.RFC.`1034`.Domain
 
         /// Zone serial number (incremented on each change)
         public let serial: UInt32
@@ -28,8 +28,8 @@ extension IETF.RFC.`1034`.Zone {
         public let minimum: UInt32
 
         public init(
-            primaryNameServer: IETF.RFC.`1034`.Name,
-            responsibleMailbox: IETF.RFC.`1034`.Name,
+            primaryNameServer: IETF.RFC.`1034`.Domain,
+            responsibleMailbox: IETF.RFC.`1034`.Domain,
             serial: UInt32,
             refresh: UInt32,
             retry: UInt32,
