@@ -1,30 +1,17 @@
 extension IETF.RFC.`1034`.Zone {
-    /// Start of Authority (SOA) record data
-    ///
-    /// Per RFC 1034 Section 4.2.1, every zone must have exactly one SOA
-    /// record at the zone apex.
-    ///
-    /// The SOA record contains administrative information about the zone.
-    public struct SOA: Sendable, Hashable {
-        /// Primary name server for this zone
+    @frozen public struct SOA: Sendable, Hashable {
         public let primaryNameServer: IETF.RFC.`1034`.Domain
 
-        /// Email address of the zone administrator (@ replaced with .)
         public let responsibleMailbox: IETF.RFC.`1034`.Domain
 
-        /// Zone serial number (incremented on each change)
         public let serial: UInt32
 
-        /// Refresh interval in seconds
         public let refresh: UInt32
 
-        /// Retry interval in seconds
         public let retry: UInt32
 
-        /// Expire time in seconds
         public let expire: UInt32
 
-        /// Minimum TTL for negative caching
         public let minimum: UInt32
 
         public init(
