@@ -4,20 +4,18 @@
     import Testing
 
     extension Allocations {
-        nonisolated(unsafe) static let server: IETF.RFC.`1034`.Domain = try! IETF.RFC.`1034`.Domain("ns1.example.com")
-
-        nonisolated(unsafe) static let mailbox: IETF.RFC.`1034`.Domain = try! IETF.RFC.`1034`.Domain("hostmaster.example.com")
-
         @Test
-        func `IETF.RFC.1034.Zone.SOA.init makes no allocation`() {
+        func `IETF.RFC.1034.Zone.SOA.init makes no allocation`() throws {
+            let server = try IETF.RFC.`1034`.Domain("ns1.example.com")
+            let mailbox = try IETF.RFC.`1034`.Domain("hostmaster.example.com")
             Self.record(
                 "IETF.RFC.`1034`.Zone.SOA.init(primaryNameServer:responsibleMailbox:serial:refresh:retry:expire:minimum:)",
                 expected: 0
             ) {
                 Benchmark.consume(
                     IETF.RFC.`1034`.Zone.SOA(
-                        primaryNameServer: Self.server,
-                        responsibleMailbox: Self.mailbox,
+                        primaryNameServer: server,
+                        responsibleMailbox: mailbox,
                         serial: 2_026_121_201,
                         refresh: 7_200,
                         retry: 3_600,
