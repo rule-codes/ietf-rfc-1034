@@ -1,5 +1,5 @@
 extension IETF.RFC.`1034`.Zone {
-    @frozen public struct SOA: Sendable, Hashable {
+    @frozen public struct SOA: Hashable {
         public let primaryNameServer: IETF.RFC.`1034`.Domain
 
         public let responsibleMailbox: IETF.RFC.`1034`.Domain
