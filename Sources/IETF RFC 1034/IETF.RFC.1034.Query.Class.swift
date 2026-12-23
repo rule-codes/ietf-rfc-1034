@@ -1,5 +1,5 @@
 extension IETF.RFC.`1034`.Query {
-    @frozen public struct Class: RawRepresentable, Hashable, Codable {
+    @frozen public struct Class: RawRepresentable, Hashable {
         public let rawValue: UInt16
 
         public init(rawValue: UInt16) {

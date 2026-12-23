@@ -1,5 +1,5 @@
 extension IETF.RFC.`1034`.Resource {
-    @frozen public struct TTL: RawRepresentable, Hashable, Codable, Comparable {
+    @frozen public struct TTL: RawRepresentable, Hashable, Comparable {
         public let rawValue: UInt32
 
         public init(rawValue: UInt32) {
