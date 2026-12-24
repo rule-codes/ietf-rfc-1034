@@ -1,4 +1,7 @@
+import Product_Macro
+
 extension IETF.RFC.`1034`.Zone {
+    @Memberwise
     @frozen public struct SOA: Hashable {
         public let primaryNameServer: IETF.RFC.`1034`.Domain
 
@@ -13,23 +16,5 @@ extension IETF.RFC.`1034`.Zone {
         public let expire: UInt32
 
         public let minimum: UInt32
-
-        public init(
-            primaryNameServer: IETF.RFC.`1034`.Domain,
-            responsibleMailbox: IETF.RFC.`1034`.Domain,
-            serial: UInt32,
-            refresh: UInt32,
-            retry: UInt32,
-            expire: UInt32,
-            minimum: UInt32
-        ) {
-            self.primaryNameServer = primaryNameServer
-            self.responsibleMailbox = responsibleMailbox
-            self.serial = serial
-            self.refresh = refresh
-            self.retry = retry
-            self.expire = expire
-            self.minimum = minimum
-        }
     }
 }

@@ -17,11 +17,13 @@ let package = Package(
     dependencies: [
         .package(url: "https://github.com/rule-codes/ietf-rfc", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-1035", branch: "main"),
+        .package(url: "https://github.com/rule-codes/product", branch: "main", traits: ["Macro"]),
     ],
     targets: [
         .target(
             name: "IETF RFC 1034",
             dependencies: [
+                .product(name: "Product Macro", package: "product"),
                 .product(name: "IETF RFC", package: "ietf-rfc"),
                 .product(name: "IETF RFC 1035", package: "ietf-rfc-1035"),
             ]
