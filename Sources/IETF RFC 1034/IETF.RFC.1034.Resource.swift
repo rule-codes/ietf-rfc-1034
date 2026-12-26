@@ -1,5 +1,5 @@
 extension IETF.RFC.`1034` {
-    @frozen public enum Resource {}
+    public enum Resource {}
 }
 
 extension IETF.RFC.`1034`.Resource {
